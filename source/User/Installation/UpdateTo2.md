@@ -12,18 +12,18 @@ shop, then switch the components to 2.0.
 ## Before you start
 
 - Back up the database, the `composer.json` and the `source` directory.
-- Update to the latest 1.7 release first, as described in [Update](Update.md).
-  The conversion script in 1.7.4 and later copies only the O3-Shop components;
-  older versions also copy the outdated third-party pins.
 - Check the [System Requirements](SystemRequirements.md) for 2.0.
 
 ## Convert the composer.json
 
-In the main store directory, preview the change, then run it:
+The conversion script ships with 2.0. In the main store directory, download it from the
+2.0 release, preview the change, then run it:
 
 ```
-php vendor/o3-shop/shop-ce/bin/pre-update.php --dry-run
-php vendor/o3-shop/shop-ce/bin/pre-update.php
+curl -fsSLo pre-update.php https://raw.githubusercontent.com/o3-shop/shop-ce/v2.0.0/bin/pre-update.php
+php pre-update.php --dry-run
+php pre-update.php
+rm pre-update.php
 ```
 
 The script:
