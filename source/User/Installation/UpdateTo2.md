@@ -13,6 +13,10 @@ shop, then switch the components to 2.0.
 
 - Back up the database, the `composer.json` and the `source` directory.
 - Check the [System Requirements](SystemRequirements.md) for 2.0.
+- Empty the **tmp** directory (`rm -rf source/tmp/*`). A cached service container from
+  1.7 can break the console and the migration step during the update.
+- If your `composer.json` requires `phpunit/phpunit` 8.x, raise it to `^9.6.4`: the
+  testing library for 2.0 needs PHPUnit 9.6.
 
 ## Convert the composer.json
 
@@ -52,6 +56,15 @@ composer update -W --no-dev
 `-W` allows Composer to update the third-party libraries as well. Only specify the
 **--no-dev parameter** if you don't need the development related files.
 
+When Composer asks whether the files in `source`, the themes and the modules may be
+overwritten, answer **y**, as in every [Update](Update.md). Otherwise `source` keeps the
+1.7 admin templates and language files.
+
+If you run Composer non-interactively (`--no-interaction`, a deploy script), the
+questions are answered with their default **N**. `o3-shop/shop-composer-plugin` v1.2.6
+and newer overwrite the shop files in that case; with an older plugin, run
+`composer run-script post-update-cmd` once afterwards and answer **y**.
+
 If Composer reports a conflict with one of your own packages, that package does not
 support 2.0 yet: update it, or remove it before the update.
 
@@ -64,4 +77,14 @@ as described in [Update](Update.md):
 rm -rf source/tmp/*
 vendor/bin/oe-eshop-db_migrate migrations:migrate
 vendor/bin/oe-eshop-db_views_regenerate
+```
+
+If your `composer.json` defines its own `post-update-cmd` scripts, add the O3-Shop ones,
+so that later updates migrate the database automatically:
+
+```
+"post-update-cmd": [
+    "OxidEsales\\EshopCommunity\\Core\\ShopVersionGenerator::generate",
+    "OxidEsales\\EshopCommunity\\Core\\MigrationsRunner::run"
+]
 ```
