@@ -1,5 +1,9 @@
 # Update
 
+```{note}
+Updating from 1.7 to 2.0? Follow [Update from 1.7 to 2.0](UpdateTo2.md): 2.0 no longer uses the metapackage.
+```
+
 ## Update metapackage version in the composer.json file
 
 Open a terminal window and navigate to the main store directory.

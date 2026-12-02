@@ -25,4 +25,5 @@ Try the demo (Docker) <DemoImage>
 New installation <NewInstallation>
 Migrate from OXID eShop <Migration>
 Update <Update>
+Update from 1.7 to 2.0 <UpdateTo2>
 ```
