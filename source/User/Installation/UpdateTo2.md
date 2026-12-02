@@ -68,6 +68,22 @@ and newer overwrite the shop files in that case; with an older plugin, run
 If Composer reports a conflict with one of your own packages, that package does not
 support 2.0 yet: update it, or remove it before the update.
 
+## Check your modules
+
+Modules for O3-Shop 1.x and OXID 6.4 keep working in 2.0. Check these points in your own
+modules:
+
+- **E-mail class:** 2.0 uses PHPMailer 7. A module that extends `oxemail` and overrides
+  `setLanguage()` or `lang()`, or declares a `$language` property, must make them
+  `static`. Otherwise PHP stops with a fatal error. `$this->ReplyTo` is now a list of
+  `[address, name]` pairs and is no longer keyed by the address.
+- **services.yaml:** the short form `factory: 'service:method'` (and the same for
+  `configurator:`) still works but is deprecated. Use
+  `factory: ['@service', 'method']`.
+- **Smarty access:** `getSmarty()`, `setSmarty()` and Smarty properties on the
+  `TemplateEngineInterface` service still work but are deprecated. Use
+  `LegacySmartyEngineInterface`.
+
 ## Finish
 
 Empty the **tmp** directory, migrate the database and regenerate the database views,
