@@ -63,3 +63,22 @@ To prevent this, regenerate the database views with the following command:
 ```
 vendor/bin/oe-eshop-db_views_regenerate
 ```
+
+## PayPal Checkout 1.7.1: new module id
+
+PayPal Checkout 1.7.1 changes the module id from `osc_paypal` to `o3_paypal` and installs the
+module to `source/modules/o3-shop/paypal` instead of `source/modules/osc/paypal`. The update
+moves an existing installation by itself: a database migration copies the module settings to
+`o3_paypal`, keeps the module active in every shop where it was active, and removes the old
+module configuration, its old database entries and the old module directory.
+
+The move runs with the migrations, either from `composer update` or from the command under
+*Migrate database* above. **Until it has run, PayPal Checkout does not work.** Deployments that
+run `composer install` from a lock file, or build without a database, must run the migrations
+right after deploying, and before `oe:module:apply-configuration`.
+
+If you keep PayPal credentials in `var/configuration/environment/<shop-id>.yaml`, rename the
+module key there from `osc_paypal` to `o3_paypal`; the update log names the affected settings.
+
+Details, including how to repair an installation whose configuration was deployed from another
+machine: [Upgrading from the module id osc_paypal](https://github.com/o3-shop/paypal-module/blob/b-1.7/README.md#upgrading-from-the-module-id-osc_paypal).
