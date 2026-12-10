@@ -4,7 +4,10 @@
 Reads tools/repos.txt for an "anchor:" line plus the list of repos under
 ORG. Resolves the anchor release's publish date, then fetches every
 release from every repo dated on or after the *start* of that day (UTC),
-excluding releases whose tag matches the anchor tag exactly. Coordinated
+excluding releases whose tag matches the anchor tag exactly, and
+pre-releases other than the release candidates of the documented version
+(a newer line's betas, e.g. v2.0.0-beta1 while documenting 1.7.4, don't
+belong on this page). Coordinated
 releases that share a tag across repos within a short window are grouped
 into one section.
 
@@ -49,6 +52,15 @@ def canonical_tag(tag: str) -> str:
     """Strip a trailing ``-RC<n>`` so all release-candidate tags map to their
     final tag (e.g. ``v1.6.0-RC4`` and ``v1.6.0-RC1`` both become ``v1.6.0``)."""
     return RC_SUFFIX_RE.sub("", tag)
+
+
+def belongs_to_target(tag: str, target_version: str) -> bool:
+    """Keep final releases, and pre-releases only when they are release
+    candidates of the documented version (``v1.7.4-RC2`` for ``1.7.4``).
+    Betas or RCs of another line are left out."""
+    if "-" not in tag:
+        return True
+    return canonical_tag(tag) == f"v{target_version.lstrip('v')}"
 
 
 def _anchor(href: str, text: str) -> str:
@@ -266,6 +278,7 @@ def main() -> int:
                 if (ts := parse_dt(rel.get("published_at"))) is not None
                 and ts >= cutoff
                 and rel.get("tag_name") != anchor_tag
+                and belongs_to_target(rel.get("tag_name", ""), target_version)
             ]
             if kept:
                 releases_by_repo[repo] = kept
