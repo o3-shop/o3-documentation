@@ -9,7 +9,7 @@ Every published release (release candidates included) gets a ready-to-run demo i
 ## Start the demo
 
 ```bash
-docker run --rm -p 8080:80 ghcr.io/o3-shop/o3-shop-demo:v1.7.3
+docker run --rm -p 8080:80 ghcr.io/o3-shop/o3-shop-demo:v1.7.4
 ```
 
 - Shop: <http://localhost:8080>
@@ -17,7 +17,7 @@ docker run --rm -p 8080:80 ghcr.io/o3-shop/o3-shop-demo:v1.7.3
 
 Stop it with `Ctrl+C`. `--rm` removes the container when it stops, so no stopped demo containers pile up and the next run starts from the demo state again.
 
-Replace `v1.7.3` with the release you want to try. Release candidates have their own tags (e.g. `v1.7.4-RC1`), and `latest` follows the newest final release. All tags are listed in the <a target="_blank" href="https://github.com/orgs/o3-shop/packages/container/package/o3-shop-demo">package registry</a>. Images exist from the first release that contains the demo image (v1.7.2-RC2).
+Replace `v1.7.4` with the release you want to try. Release candidates have their own tags (e.g. `v1.7.5-RC1`), and `latest` follows the newest final release. All tags are listed in the <a target="_blank" href="https://github.com/orgs/o3-shop/packages/container/package/o3-shop-demo">package registry</a>. Images exist from the first release that contains the demo image (v1.7.2-RC2).
 
 ## Settings
 
@@ -35,8 +35,8 @@ Replace `v1.7.3` with the release you want to try. Release candidates have their
 The shop builds its links from `O3_SHOP_URL`. If you open it under any address other than `http://localhost:8080` (another port, the machine's IP address or a host name), set the variable to exactly that address. Otherwise links point to the wrong place.
 
 ```bash
-docker run --rm -p 9000:80 -e O3_SHOP_URL=http://localhost:9000 ghcr.io/o3-shop/o3-shop-demo:v1.7.3
-docker run --rm -p 80:80 -e O3_SHOP_URL=http://demo.example.com ghcr.io/o3-shop/o3-shop-demo:v1.7.3
+docker run --rm -p 9000:80 -e O3_SHOP_URL=http://localhost:9000 ghcr.io/o3-shop/o3-shop-demo:v1.7.4
+docker run --rm -p 80:80 -e O3_SHOP_URL=http://demo.example.com ghcr.io/o3-shop/o3-shop-demo:v1.7.4
 ```
 
 The URL is applied every time the container starts. To change it, create a new container with the new value; with the named volumes from "Keep your changes" below, your data carries over. Only a plain `http(s)://` URL is accepted (letters, digits and `. : _ ~ / - [ ]`); anything else stops the container at startup with an error message. https URLs have further requirements, see [HTTPS](#demo-https).
@@ -61,7 +61,7 @@ docker run --rm -p 80:80 -p 443:443 \
   -e O3_SHOP_URL=https://<your-host> \
   -e O3_ADMIN_PASSWORD='<your-password>' \
   -v o3-demo-certs:/etc/apache2/md \
-  ghcr.io/o3-shop/o3-shop-demo:v1.7.3
+  ghcr.io/o3-shop/o3-shop-demo:v1.7.4
 ```
 
 - **Requirements:** the host name resolves to the machine, and ports 80 and 443 are reachable from the internet as they are. Let's Encrypt checks the host over port 80; an https URL with another port stops the container at startup.
@@ -79,7 +79,7 @@ If a reverse proxy (nginx, Traefik, Caddy, …) terminates TLS and forwards plai
 docker run --rm -p 127.0.0.1:8080:80 \
   -e O3_SHOP_URL=https://shop.example.org -e O3_HTTPS=proxy \
   -e O3_ADMIN_PASSWORD='<your-password>' \
-  ghcr.io/o3-shop/o3-shop-demo:v1.7.3
+  ghcr.io/o3-shop/o3-shop-demo:v1.7.4
 ```
 
 ```{warning}
@@ -96,7 +96,7 @@ With `--rm`, as in the examples on this page, Docker removes the container when 
 docker run --rm -p 8080:80 \
   -v o3-demo-db:/var/lib/mysql \
   -v o3-demo-pictures:/var/www/html/source/out/pictures \
-  ghcr.io/o3-shop/o3-shop-demo:v1.7.3
+  ghcr.io/o3-shop/o3-shop-demo:v1.7.4
 ```
 
 On first use Docker fills empty named volumes with the image's demo data. Don't use empty bind mounts (host directories) for these paths: they hide the installed data and the shop won't start. A volume created with an older image keeps that version's database, so start with fresh volumes when you switch to a newer release.
@@ -106,7 +106,7 @@ On first use Docker fills empty named volumes with the image's demo data. Don't 
 The demo sends no e-mail. Registration, order and newsletter mails are accepted and then discarded; `docker logs` shows one line per discarded mail with its recipient. The shop's SMTP settings stay empty even if you set them in the admin.
 
 ```{note}
-The `v1.7.2-RC2` and `v1.7.2-RC3` images predate this: there, any action that sends a mail (e.g. registering with the newsletter box ticked) ends on the maintenance page. Use the current release, `v1.7.3`.
+The `v1.7.2-RC2` and `v1.7.2-RC3` images predate this: there, any action that sends a mail (e.g. registering with the newsletter box ticked) ends on the maintenance page. Use the current release, `v1.7.4`.
 ```
 
 ## Build it yourself

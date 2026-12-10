@@ -4,10 +4,10 @@
 
 Open a terminal window and navigate to the main store directory.
 
-Execute following Composer command to update. Match the name with the version you want to update to (in the example 1.7.3):
+Execute following Composer command to update. Match the name with the version you want to update to (in the example 1.7.4):
 
 ```
-composer require --no-update o3-shop/shop-metapackage-ce:v1.7.3
+composer require --no-update o3-shop/shop-metapackage-ce:v1.7.4
 ```
 
 ## Update dependencies
