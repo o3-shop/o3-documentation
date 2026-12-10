@@ -188,11 +188,12 @@ Update the O3-Shop documentation to reflect the new release:
 
 2. Point the *What's Changed* page at the new release: in `tools/repos.txt`, set the `anchor:` line to the **previous final** shop-ce tag (cutting `v1.7.4` → `anchor: shop-ce@v1.7.3`). Read the Docs regenerates `source/WhatsChanged.md` from the published GitHub releases on every build (`tools/fetch_releases.py`, run in `pre_build`). To update the committed copy, run `GH_TOKEN=$(gh auth token) python3 tools/fetch_releases.py` **after** the releases are published (Step 14); drafts don't appear.
 
-3. Review all installation instructions (e.g., `source/User/Installation/NewInstallation.md`) and update any version constraints referenced in Composer commands to reflect the new release.
+3. Review the other installation instructions for version constraints in Composer commands that change with a new minor or major (`NewInstallation.md` is covered by item 4).
 
 4. Bring every example version to the new release, so the docs always show the current one. For a final release `vX.Y.Z`:
    - `source/User/Installation/DemoImage.md`: the image tag in every `docker run` example and in "Replace `vX.Y.Z` …", the release-candidate example (the next patch's `-RC1`), and the release recommended in the e-mail note.
    - `source/User/Installation/Update.md`: the metapackage version in the `composer require` example.
+   - `source/User/Installation/NewInstallation.md`: the `~X.Y.Z` constraint in the `composer create-project` command and in the note below it.
    - This guide's release steps (Steps 12–14): the `bin/release` examples (`--from` = previous final tag, `--to` = new release, RC example), the `conf.py` examples in item 1, the docs tag example in item 7, the tag and release-branch examples in Step 12, and the release title example in Step 14. On a new minor or major (new `b-X.Y` release line), also the README link in Step 5.
 
 5. Build and verify the documentation locally before publishing:
