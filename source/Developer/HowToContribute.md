@@ -193,7 +193,7 @@ Update the O3-Shop documentation to reflect the new release:
 4. Bring every example version to the new release, so the docs always show the current one. For a final release `vX.Y.Z`:
    - `source/User/Installation/DemoImage.md`: the image tag in every `docker run` example and in "Replace `vX.Y.Z` …", the release-candidate example (the next patch's `-RC1`), and the release recommended in the e-mail note.
    - `source/User/Installation/Update.md`: the metapackage version in the `composer require` example.
-   - This guide's release steps (Steps 12–14): the `bin/release` examples (`--from` = previous final tag, `--to` = new release, RC example), the `conf.py` examples in item 1, the tag and release-branch examples in Step 12, and the release title example in Step 14. On a new minor or major (new `b-X.Y` release line), also the README link in Step 5.
+   - This guide's release steps (Steps 12–14): the `bin/release` examples (`--from` = previous final tag, `--to` = new release, RC example), the `conf.py` examples in item 1, the docs tag example in item 7, the tag and release-branch examples in Step 12, and the release title example in Step 14. On a new minor or major (new `b-X.Y` release line), also the README link in Step 5.
 
 5. Build and verify the documentation locally before publishing:
    ```sh
@@ -209,6 +209,14 @@ Update the O3-Shop documentation to reflect the new release:
 
    Open a pull request targeting the `main` branch. Once merged, the updated documentation will be published automatically via Read the Docs at:
    👉 [https://docs.o3-shop.com](https://docs.o3-shop.com)
+
+7. Tag the documentation repository with the shop version, on the merge commit of that pull request (final releases only, not release candidates):
+   ```sh
+   git switch main && git pull --ff-only
+   git tag -a v1.7.4 -m "Docs for O3-Shop v1.7.4"
+   git push origin refs/tags/v1.7.4
+   ```
+   Read the Docs builds one version per tag of this repository; that is what fills the version menu, and the highest tag becomes `stable`. Without the tag, the release has no docs version of its own and `stable` stays on the previous one. `latest` always follows `main`. Afterwards check that the new version appears in the menu on [https://docs.o3-shop.com](https://docs.o3-shop.com) and that `stable` shows it.
 
 #### Step 14 — Publish the Release (Role: Release Manager)
 
