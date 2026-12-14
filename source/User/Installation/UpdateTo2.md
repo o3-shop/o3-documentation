@@ -33,8 +33,9 @@ What changes for you:
 
 ## Switch the composer.json to 2.0
 
-The script ships with 2.0. In the main store directory, download it, preview the change,
-then run it:
+The script ships with 2.0. It reads the installed metapackage from `vendor/`, so run it on
+the installed 1.7 shop (after `composer install`). In the main store directory, download it,
+preview the change, then run it:
 
 ```
 curl -fsSLo pre-update.php https://raw.githubusercontent.com/o3-shop/shop-ce/b-2.0/bin/pre-update.php
@@ -50,10 +51,13 @@ The script:
 
 - removes `o3-shop/shop-metapackage-ce` from `require` and adds the `replace` entry for
   `oxid-esales/oxideshop-metapackage-ce`,
-- pins every `o3-shop/*` package to the newest 2.0 release of
+- takes the `o3-shop/*` requirements of the newest 2.0 release of
   [o3-shop/o3-shop](https://packagist.org/packages/o3-shop/o3-shop): the newest beta or RC
-  while 2.0 is in beta, the stable release as soon as there is one,
-- sets `minimum-stability` (and `prefer-stable`) for a beta or RC,
+  while 2.0 is in beta, the stable release as soon as there is one. It sets the versions of
+  the ones you have and **adds the ones you are missing** (marked `(new)` in the output);
+  check the `--dry-run` output and remove a component you don't want, e.g. the demo data,
+- loosens `minimum-stability` (and sets `prefer-stable`) when the release is a beta or RC
+  and your setting is stricter,
 - raises `o3-shop/testing-library` and `o3-shop/shop-ide-helper` in `require-dev` if they
   are listed (their 1.x versions only accept `o3-shop/shop-facts` 1.x),
 - leaves your own packages untouched,
@@ -64,7 +68,7 @@ Run it again later to move to the next beta; when the pins already match the new
 release it changes nothing. Options: `--dry-run` shows the changes and writes nothing,
 `--root=<dir>` names the shop root if it is not the current directory.
 
-The script needs to reach packagist.org. It does not touch a `phpunit/phpunit` pin of your
+The script needs to reach `repo.packagist.org`, also for `--dry-run`. It does not touch a `phpunit/phpunit` pin of your
 own: raise it as described under [Before you start](#before-you-start).
 
 ## Update dependencies
