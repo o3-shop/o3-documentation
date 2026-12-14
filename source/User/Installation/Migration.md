@@ -1,5 +1,9 @@
 # Migrate from OXID eShop
 
+```{note}
+This page migrates an OXID eShop 6.4.3 CE to **O3-Shop 1.7** (it uses the metapackage `o3-shop/shop-metapackage-ce`, Composer 2.2 and PHP 7.4 to 8.2). To get to 2.0, migrate to 1.7 first, then follow [Update from 1.7 to 2.0](UpdateTo2.md). A direct migration to 2.0 is not described and not tested.
+```
+
 In principle, a migration between the OXID eShop and O3-Shop is possible, but we recommend a new installation to get a clean installation.
 
 The migration keeps your data: it swaps the shop's code from the `oxid-esales/*` packages to `o3-shop/*` and then upgrades the database schema in place. **Make a full backup first — the database changes are not reversible.**

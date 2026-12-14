@@ -13,9 +13,9 @@ Welcome, developer! This guide covers everything you need to contribute to O3-Sh
 
 ### If you want to contribute with code
 
-- **PHP:** Good knowledge of PHP 7.4 up to the latest version used in O3
+- **PHP:** Good knowledge of PHP 8.2 and newer (O3-Shop 2.0 requires 8.2; the 1.x lines run on 7.4 and newer)
 - **O3 Modules:** Profound experience in writing modules for O3 or its predecessor
-- **Docker:** Secure handling and understanding of Docker containers
+- **Docker:** Secure handling and understanding of Docker containers (the [development environment](./DevelopmentEnvironment.md) runs in Docker)
 - **Unit Testing:** Ability to write and run unit tests using PHPUnit
 
 ### If you want to contribute to the documentation
@@ -65,8 +65,9 @@ Once an issue has been triaged and assigned to a milestone, the responsible deve
 
 Fork the relevant O3 repository to your own GitHub account and create a dedicated feature branch for the issue. Branch names should follow the project's naming conventions:
 
-- Bug fixes: `fix/issue-123-short-description`
-- New features: `feature/issue-456-short-description`
+- `<issue number>-short-description`, for example `275-category-visibility-warning`
+
+Branch off the line you want to change: `b-2.0` for O3-Shop 2.0, `b-1.7` for fixes of the 1.7 line. The pull request targets the same branch. See {ref}`Coding standards <codingstandards-git>` for commit messages.
 
 #### Step 5 — Set Up Your Development Environment (Role: Developer)
 
@@ -78,7 +79,9 @@ Clone your fork locally. In your project directory, run:
 
 This command will start the development environment using Docker. For a detailed walkthrough of the full setup process, refer to the README in the main shop repository:
 
-👉 [https://github.com/o3-shop/shop-ce/blob/b-1.7/README.md](https://github.com/o3-shop/shop-ce/blob/b-1.7/README.md)
+👉 [https://github.com/o3-shop/shop-ce/blob/b-2.0/README.md](https://github.com/o3-shop/shop-ce/blob/b-2.0/README.md)
+
+The [development environment](./DevelopmentEnvironment.md) page describes the commands.
 
 #### Step 6 — Implement the Change (Role: Developer)
 
@@ -96,13 +99,21 @@ In your project directory, run:
 ./docker.sh test-all
 ```
 
-This command will run all tests and the PHP code fixer to ensure your code meets project standards.
+This command runs the dependency audits, the PHP code fixer and the unit tests. Run the integration tests of the area you changed as well, and the quality gate before you open the pull request:
+
+```sh
+./docker.sh test --fast tests/Integration/Internal
+./docker.sh phpstan
+./docker.sh test-all-coverage   # unit tests with coverage; at least 90 % is required
+```
+
+See [Testing](./Testing.md) for the suites and [Coding standards](./CodingStandards.md) for the rules.
 
 #### Step 8 — Open a Pull Request (Role: Developer)
 
 Once the implementation is complete and all tests pass, open a pull request (PR) against the target branch. The PR description should:
 
-- Reference the original issue (e.g., `Fixes #123`)
+- Reference the original issue with its full name, because issues live in the central repository (e.g., `Closes o3-shop/o3-shop#123`; a plain `#123` points into the repository of the pull request)
 - Summarize the changes made
 - Include any relevant testing notes
 
@@ -127,35 +138,34 @@ The milestone overview can be found here:
 
 #### Step 12 — Cut the Release with `bin/release` (Role: Release Manager)
 
-O3-Shop is not a single repository — a release moves the whole package network together (`o3-shop` → `shop-metapackage-ce` → `shop-ce` → leaf packages such as themes, demo data, and bundled modules). You do **not** edit `composer.json` version pins or create tags by hand. The `bin/release` CLI shipped in `shop-ce` orchestrates the entire cut.
+O3-Shop is not a single repository — a release moves the whole package network together (`o3-shop` → `shop-ce` → leaf packages such as themes, demo data, and bundled modules; the 1.x lines have `shop-metapackage-ce` between `o3-shop` and `shop-ce`, 2.0 does not). You do **not** edit `composer.json` version pins or create tags by hand. The `bin/release` CLI shipped in `shop-ce` orchestrates the entire cut.
 
-The version number follows [Semantic Versioning](https://semver.org/): `MAJOR.MINOR.PATCH`, and every tag is prefixed with `v` (e.g., `v1.7.3`). There is no version constant to edit in the code — the shop resolves its own version at runtime from the installed Composer package.
+The version number follows [Semantic Versioning](https://semver.org/): `MAJOR.MINOR.PATCH`, and every tag is prefixed with `v` (e.g., `v2.0.1`). There is no version constant to edit in the code — the shop resolves its own version at runtime from the installed Composer package.
 
 **Before you run it**, make sure every release-eligible repository is cloned as a sibling of your `shop-ce` checkout, and that each one:
 
-- is on its release branch (e.g., `b-1.7`),
+- is on its release branch (e.g., `b-2.0`),
 - has a clean working tree,
 - has a green test suite, and
 - has no unmerged merge-back PR left over from the previous release.
 
 `bin/release` enforces all of these with pre-flight gates and aborts with a clear diagnostic if any repo fails.
 
-**Bump levels.** Leaf packages are bumped by one patch level by default. To request a larger bump for a leaf, either commit a `.next-bump` file (containing `minor`, `major`, or an exact `vX.Y.Z`) at that repository's root on the release branch, or pass `--bump <repo>=<level>` on the command line — the flag wins over the file, and a consumed `.next-bump` file is deleted automatically in the tag commit. `shop-ce` and `shop-metapackage-ce` are always tagged at the `--to` version, since they move in lockstep with the shop release. Modules that follow [Module versioning](./ModuleVersioning.md) only take patch bumps (or an exact `vX.Y.n` on their line); `minor` or `major` stops the plan.
+**Bump levels.** Leaf packages are bumped by one patch level by default. To request a larger bump for a leaf, either commit a `.next-bump` file (containing `minor`, `major`, or an exact `vX.Y.Z`) at that repository's root on the release branch, or pass `--bump <repo>=<level>` on the command line — the flag wins over the file, and a consumed `.next-bump` file is deleted automatically in the tag commit. `shop-ce` (and `shop-metapackage-ce` on the 1.x lines) is always tagged at the `--to` version, since it moves in lockstep with the shop release. Modules that follow [Module versioning](./ModuleVersioning.md) only take patch bumps (or an exact `vX.Y.n` on their line); `minor` or `major` stops the plan.
 
 **Preview first.** `--dry-run` prints the full plan — which tags get cut and which constraints get rewritten — without changing anything:
 
 ```sh
-bin/release --from v1.7.2 --to v1.7.3 --dry-run
+bin/release --from v2.0.0 --to v2.0.1 --dry-run
 ```
 
-`--from` is the previous **final** shop release tag (also when cutting a release candidate); `--to` is the version you are cutting (release-candidate tags such as `v1.7.4-RC1` are supported). Never pass a `--to` that already exists as a tag; cut the next RC instead.
+`--from` is the previous **final** shop release tag (also when cutting a release candidate); `--to` is the version you are cutting (release-candidate tags such as `v2.0.1-RC1` are supported). Never pass a `--to` that already exists as a tag; cut the next RC instead. Read the plan before you go live: if a row names a tag of another line (for example `v2.0.0-beta3` while you cut 1.7.x) or a cut changes the major version of a package, the planner took a newer line's tags as the latest. Stop in that case ([o3-shop/o3-shop#308](https://github.com/o3-shop/o3-shop/issues/308)).
 
-A plain `--dry-run` **skips the pre-flight gates** (`Pre-flight gates: skipped (no local repo paths supplied).`). To preview them too, pass the local clone of each repository that gets a new tag or a constraint edit; for a shop release at least these three:
+A plain `--dry-run` **skips the pre-flight gates** (`Pre-flight gates: skipped (no local repo paths supplied).`). To preview them too, pass the local clone of each repository that gets a new tag or a constraint edit; for a shop release at least these two (on a 1.x line also `o3-shop/shop-metapackage-ce`):
 
 ```sh
-bin/release --from v1.7.2 --to v1.7.3 --dry-run \
+bin/release --from v2.0.0 --to v2.0.1 --dry-run \
   --repo-path o3-shop/shop-ce=/abs/path/shop-ce \
-  --repo-path o3-shop/shop-metapackage-ce=/abs/path/shop-metapackage-ce \
   --repo-path o3-shop/o3-shop=/abs/path/o3-shop
 ```
 
@@ -166,7 +176,7 @@ With `--repo-path`, the up-to-date gate **fast-forwards** each local release bra
 **Run it live** once the plan looks right:
 
 ```sh
-bin/release --from v1.7.2 --to v1.7.3
+bin/release --from v2.0.0 --to v2.0.1
 ```
 
 In live mode the tool walks the repositories in dependency order (leaves first) and, for each repo that changed since `--from`:
@@ -183,16 +193,16 @@ In live mode the tool walks the repositories in dependency order (leaves first) 
 Update the O3-Shop documentation to reflect the new release:
 
 1. Update the version numbers in `source/conf.py`:
-   - Set `version` to the short `MAJOR.MINOR` version (e.g., `1.7`)
-   - Set `release` to the full version string (e.g., `1.7.3`)
+   - Set `version` to the short `MAJOR.MINOR` version (e.g., `2.0`)
+   - Set `release` to the full version string (e.g., `2.0.1`)
 
-2. Point the *What's Changed* page at the new release: in `tools/repos.txt`, set the `anchor:` line to the **previous final** shop-ce tag (cutting `v1.7.3` → `anchor: shop-ce@v1.7.2`). Read the Docs regenerates `source/WhatsChanged.md` from the published GitHub releases on every build (`tools/fetch_releases.py`, run in `pre_build`). To update the committed copy, run `GH_TOKEN=$(gh auth token) python3 tools/fetch_releases.py` **after** the releases are published (Step 14); drafts don't appear.
+2. Point the *What's Changed* page at the new release: in `tools/repos.txt`, set the `anchor:` line to the **previous final** shop-ce tag (cutting `v2.0.1` → `anchor: shop-ce@v2.0.0`). Read the Docs regenerates `source/WhatsChanged.md` from the published GitHub releases on every build (`tools/fetch_releases.py`, run in `pre_build`). To update the committed copy, run `GH_TOKEN=$(gh auth token) python3 tools/fetch_releases.py` **after** the releases are published (Step 14); drafts don't appear.
 
 3. Review all installation instructions (e.g., `source/User/Installation/NewInstallation.md`) and update any version constraints referenced in Composer commands to reflect the new release.
 
 4. Bring every example version to the new release, so the docs always show the current one. For a final release `vX.Y.Z`:
    - `source/User/Installation/DemoImage.md`: the image tag in every `docker run` example and in "Replace `vX.Y.Z` …", the release-candidate example (the next patch's `-RC1`), and the release recommended in the e-mail note.
-   - `source/User/Installation/Update.md`: the metapackage version in the `composer require` example.
+   - `source/User/Installation/Update.md` (1.x lines): the metapackage version in the `composer require` example. For 2.0: the `o3-shop/*` versions in `source/User/Installation/UpdateTo2.md` and the `create-project` version in `NewInstallation.md`.
    - This guide's release steps (Steps 12–14): the `bin/release` examples (`--from` = previous final tag, `--to` = new release, RC example), the `conf.py` examples in item 1, the tag and release-branch examples in Step 12, and the release title example in Step 14. On a new minor or major (new `b-X.Y` release line), also the README link in Step 5.
 
 5. Build and verify the documentation locally before publishing:
@@ -210,11 +220,20 @@ Update the O3-Shop documentation to reflect the new release:
    Open a pull request targeting the `main` branch. Once merged, the updated documentation will be published automatically via Read the Docs at:
    👉 [https://docs.o3-shop.com](https://docs.o3-shop.com)
 
+7. Tag the documentation repository after the pull request is merged. Read the Docs builds one version per tag of `o3-documentation`, and the highest tag is `stable`. Without a tag the release has no documentation version and `stable` stays on the previous release. Tag the merge commit of the pull request with the shop version:
+
+   ```sh
+   git tag -a v2.0.1 -m "Docs for O3-Shop v2.0.1" <merge commit>
+   git push origin refs/tags/v2.0.1
+   ```
+
+   Check that the version menu on docs.o3-shop.com lists the tag and that `stable` shows the new release. If the tag does not appear, activate it in the Read the Docs admin under *Versions*.
+
 #### Step 14 — Publish the Release (Role: Release Manager)
 
 `bin/release` (Step 12) cut every tag and created the GitHub releases as **drafts**, leaving the merge-back PRs **open** so that a human makes the final call. Work through the finish checklist printed at the end of the live run:
 
-1. Open each draft release on GitHub, review the auto-generated notes and the release title (e.g., `O3-Shop v1.7.3`), and publish it with the **right flags**. They're decided by each release's own tag, not by the shop version you cut:
+1. Open each draft release on GitHub, review the auto-generated notes and the release title (e.g., `O3-Shop v2.0.1`), and publish it with the **right flags**. They're decided by each release's own tag, not by the shop version you cut:
    - Tag with `-RC<n>` (or `-alpha`/`-beta`): tick **Set as a pre-release**; never *latest*.
    - Final tag: **no** pre-release tick. In an RC cut, leaf packages (themes, demo data, …) often get final tags; publish those as normal releases too, and set them as *latest* in their repository.
    - For a final shop release, set the `o3-shop/o3-shop` release as **latest**.

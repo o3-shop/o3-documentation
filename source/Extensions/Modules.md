@@ -18,6 +18,43 @@ This part of the documentation describes modules for the O3-Shop. How modules ar
 branched and versioned per shop line is described in
 [Module versioning](../Developer/ModuleVersioning.md).
 
+## Install and activate a module
+
+A module is a Composer package of the type `oxideshop-module`. Install it in the project root
+and activate it:
+
+```bash
+composer require o3-shop/paypal-checkout
+php o3 module:activate osc_paypal
+```
+
+Composer copies or links the files and stores the module's configuration; it does not activate
+the module. Activate and configure it in the admin under *Extensions → Modules*, or with
+`php o3 module:activate <module-id>`. (`vendor/bin/oe-console oe:module:activate` in 2.0.0-beta3.)
+`php o3 module:check-compat` checks installed modules for code that breaks in this shop version.
+
+## Write a module
+
+| Page | Content |
+|---|---|
+| [Writing a module](WritingModules.md) | Create a module with `php o3 make:module`, extend a shop class, activate, change |
+| [Module metadata](ModuleMetadata.md) | The keys of `metadata.php` 2.1: extend, controllers, templates, blocks, settings, events |
+| [Module services, events and commands](ModuleServices.md) | `services.yaml`, event subscribers, console commands, health checks |
+| [Module templates, controllers and assets](ModuleTemplates.md) | Pages, template blocks, Twig templates, Smarty plugins, assets |
+| [Module database changes](ModuleDatabase.md) | Migrations in a module |
+| [Module compatibility with 2.0](ModuleCompatibility.md) | What changes for modules written for 1.x and OXID 6.4 |
+| [Language packs](LanguagePacks.md) | A module that provides a language |
+
+The [architecture overview](../Developer/Architecture.md) explains the object model and the
+container that modules build on.
+
+## Themes
+
+[Themes](Themes.md) describes the structure of a theme, the template engines and the asset
+build. [Creating a child theme](Childtheme.md) shows how to adapt a theme without changing it.
+
+(modules-captcha-providers)=
+
 ## CAPTCHA providers
 
 O3-Shop protects its standard frontend forms — contact, newsletter, registration,

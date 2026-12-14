@@ -9,12 +9,21 @@ Welcome <Welcome>
 :caption: User Manual
 Installation <User/Installation/index>
 System Requirements <User/Installation/SystemRequirements>
+Configuration <User/Configuration/index>
+Operation <User/Operation/index>
+Administration <User/Admin/index>
 
 ```
 ```{toctree}
 :maxdepth: 1
 :hidden:
 :caption: Developer Manual
+Architecture <Developer/Architecture>
+Packages and tools <Developer/Packages>
+The o3 console <Developer/Console>
+Development environment <Developer/DevelopmentEnvironment>
+Testing <Developer/Testing>
+Coding standards <Developer/CodingStandards>
 Get involved <Developer/GetInvolved>
 How to Contribute <Developer/HowToContribute>
 Module versioning <Developer/ModuleVersioning>
@@ -24,12 +33,24 @@ Module versioning <Developer/ModuleVersioning>
 :hidden:
 :caption: Extensions
 Modules <Extensions/Modules>
+Writing a module <Extensions/WritingModules>
+Module metadata <Extensions/ModuleMetadata>
+Services, events and commands <Extensions/ModuleServices>
+Templates, controllers and assets <Extensions/ModuleTemplates>
+Database changes <Extensions/ModuleDatabase>
+Compatibility with 2.0 <Extensions/ModuleCompatibility>
+Themes <Extensions/Themes>
+Child theme <Extensions/Childtheme>
+Language packs <Extensions/LanguagePacks>
 ```
 ```{toctree}
 :maxdepth: 1
 :hidden:
 :caption: What's Changed
 Release notes <WhatsChanged>
+Changes from 1.7 to 2.0 <Changes/2.0>
+Migrating a module to 2.0 <Changes/ModuleMigration2>
+Highlights of 1.0 to 1.7 <Changes/1.x>
 ```
 
 # O3-Shop

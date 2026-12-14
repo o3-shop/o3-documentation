@@ -14,9 +14,9 @@ copyright = '2023 - 2026, O3-Shop, based on 2021 - 2022 OXID eSales AG'.format(d
 author = 'O3-Shop Community'
 
 # The short X.Y version
-version = '1.7'
+version = '2.0'
 # The full version, including alpha/beta/rc tags
-release = '1.7.3'
+release = '2.0.0-beta3'
 
 
 # -- General configuration ---------------------------------------------------
@@ -39,6 +39,7 @@ html_static_path = ['_static']
 # "Redirects for old documentation URLs" in README.md). Copied verbatim
 # into the build root.
 html_extra_path = ['_redirects']
+myst_heading_anchors = 3
 myst_enable_extensions = [
     "colon_fence",
     "substitution"

@@ -11,8 +11,7 @@ to follow it too.
 
 ## The problem it solves
 
-O3-Shop maintains several release lines at the same time (1.5, 1.6, 1.7 and the upcoming
-2.0). A module often needs small differences per shop line: a changed core method, a
+O3-Shop maintains several release lines at the same time (1.5, 1.6, 1.7 and 2.0, which is in beta). A module often needs small differences per shop line: a changed core method, a
 template block that moved, a new service. With a single module branch, Composer can't tell
 which module version fits which shop, and every fix has to be tested against every shop
 line at once.
@@ -56,7 +55,7 @@ The `composer.json` on `b-X.Y` requires the matching shop line in `require` (not
 }
 ```
 
-`~1.7.0` allows every 1.7.x shop, release candidates included, but no 1.6 or 1.8 shop.
+`~1.7.0` allows every 1.7.x shop, release candidates included, but no 1.6 or 1.8 shop. The same holds for 2.0: `~2.0.0` allows `2.0.0-beta3`, `2.0.0` and every later 2.0.x.
 Composer refuses a module line that doesn't fit the installed shop, and
 `composer require o3-shop/paypal-checkout` in a shop project picks the matching line: a
 1.6 shop gets `v1.6.n`, a 1.7 shop gets `v1.7.n`. This only holds for tags that carry the
@@ -208,5 +207,5 @@ unless you pass `--bump paypal-checkout=v1.7.5`.
 
 | Module | Status |
 |---|---|
-| PayPal Checkout (`o3-shop/paypal-checkout`, repository `o3-shop/paypal-module`) | First module moving to the convention. Still released from its single `b-1.0` line (`v1.0.x`, default branch `b-1.0`); moving to `b-1.7`, then the other lines ([o3-shop/o3-shop#274](https://github.com/o3-shop/o3-shop/issues/274)). Shop 1.5 ships the classic PayPal module instead (package `o3-shop/paypal-module`, repository `o3-shop/paypal`; a different package), and the 1.6 metapackage doesn't include PayPal Checkout yet. |
+| PayPal Checkout (`o3-shop/paypal-checkout`, repository `o3-shop/paypal-module`) | First module on the convention. Lines `b-1.7` (`v1.7.0`, `v1.7.1`) and `b-2.0` (`v2.0.0-beta1`, requires `o3-shop/shop-ce: ~2.0.0`) exist; the older `v1.0.x` tags predate the convention ([o3-shop/o3-shop#274](https://github.com/o3-shop/o3-shop/issues/274)). Shop 1.5 ships the classic PayPal module instead (package `o3-shop/paypal-module`, repository `o3-shop/paypal`; a different package), and the 1.6 metapackage doesn't include PayPal Checkout yet. |
 | Other O3-Shop modules | Will follow. |
