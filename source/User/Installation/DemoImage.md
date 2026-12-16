@@ -19,6 +19,10 @@ Stop it with `Ctrl+C`. `--rm` removes the container when it stops, so no stopped
 
 Replace `v1.7.4` with the release you want to try. Release candidates have their own tags (e.g. `v1.7.5-RC1`), and `latest` follows the newest final release. All tags are listed in the <a target="_blank" href="https://github.com/orgs/o3-shop/packages/container/package/o3-shop-demo">package registry</a>. Images exist from the first release that contains the demo image (v1.7.2-RC2).
 
+## Platforms
+
+The images are multi-architecture: `linux/amd64` and `linux/arm64`. Docker picks the matching one, so Apple Silicon Macs and ARM servers run the image natively, without emulation.
+
 ## Settings
 
 | Variable | Default | Purpose |
