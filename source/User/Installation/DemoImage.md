@@ -29,7 +29,11 @@ docker run --rm -p 8080:80 ghcr.io/o3-shop/o3-shop-demo:v2.0.0-beta2
 
 - All settings and the HTTPS options on this page work for them as well.
 - From `v2.0.0-beta3` on, the image serves the shop's `public/` directory (see [Public layout](../Configuration/PublicLayout.md)). The path for the pictures volume under [Keep your changes](#keep-your-changes) is then `/var/www/html/public/out/pictures`, not `/var/www/html/source/out/pictures`.
-- The registry lists the available tags. When this page was written, `v2.0.0-beta2` was the newest 2.0 tag there. If `v2.0.0-beta3` is missing, use `v2.0.0-beta2` or [install the beta yourself](NewInstallation.md).
+- Not every beta has a demo image. Check the tag list in the <a target="_blank" href="https://github.com/orgs/o3-shop/packages/container/package/o3-shop-demo">package registry</a> for the 2.0 tags (`v2.0.0-beta…`) and use one of them, or [install the beta yourself](NewInstallation.md).
+
+## Platforms
+
+The images are multi-architecture: `linux/amd64` and `linux/arm64`. Docker picks the matching one, so Apple Silicon Macs and ARM servers run the image natively, without emulation.
 
 ## Settings
 
