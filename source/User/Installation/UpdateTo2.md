@@ -1,7 +1,7 @@
 # Update from 1.7 to 2.0
 
 ```{warning}
-2.0 is in beta (`v2.0.0-beta4`). Test the update on a copy of your shop, never on production.
+2.0 is in beta (`v2.0.0-beta6`). Test the update on a copy of your shop, never on production.
 ```
 
 O3-Shop 2.0 no longer uses the `o3-shop/shop-metapackage-ce` package. The shop's own

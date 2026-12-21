@@ -17,16 +17,16 @@ You will find advice and support in choosing the right system from our hosting p
 This page lists the requirements of **O3-Shop 2.0**. The requirements of 1.7 are at the [end of the page](#requirements-1-7).
 
 ```{note}
-2.0 is in beta (`v2.0.0-beta3`). The values below come from the shop's setup check and its CI.
+2.0 is in beta (`v2.0.0-beta6`). The values below come from the setup check of shop-ce `v2.0.0-beta6` (`SystemRequirements`, the database checkers and `shop:doctor`) and its CI configuration.
 ```
 
 At a glance:
 
 | | O3-Shop 2.0 | O3-Shop 1.7 |
 |---|---|---|
-| PHP | 8.2 or newer (tested: 8.2, 8.3, 8.4, 8.5) | 7.4, 8.0, 8.1 or 8.2 |
-| Database | MySQL 5.5, 5.7, 8.0 / MariaDB 10, 11 (tested: MariaDB 10.11 and 11.8, MySQL 8.0) | MySQL 5.5, 5.7, 8.0 / MariaDB 10 |
-| Composer | 2.x | 2.2 only |
+| PHP | 8.2 or newer (the setup shows 8.2 to 8.5 as fully met) | 7.4, 8.0, 8.1 or 8.2 |
+| Database | MySQL 5.5, 5.7, 8.0 up to 9.x / MariaDB 10.0 up to 11.x | MySQL 5.5, 5.7, 8.0 / MariaDB 10 |
+| Composer | 2 | 2.2 only |
 | Web server | Apache with `mod_rewrite` | Apache 2.2 or 2.4 with `mod_rewrite` |
 
 ## Webserver
@@ -50,19 +50,17 @@ A decoder (Zend Guard Loader, ionCube Loader, ...) is not required, as O3-Shop i
 
 ## Database
 
-- MySQL 5.5, 5.7 or 8.0 (any 8.x)
-- MariaDB 10 or 11
+- MySQL 5.5, 5.7, and 8.0 up to (not including) 10.0
+- MariaDB 10.0 up to (not including) 12.0
 
-The setup accepts these versions. The automated tests of 2.0 run on MariaDB 10.11, MariaDB 11.8 and MySQL 8.0. Use one of these for a new shop.
+The setup accepts only these versions. The CI of 2.0 runs against MariaDB 10.11; the migration test matrix also covers MariaDB 11.8 and MySQL 8.0. Use one of these for a new shop.
 
 The database user needs sufficient authorisation to be able to create a database during the installation, if it does not already exist. The authorisation must also allow the creation of views.
 
-The transaction isolation level must be left at the default value *REPEATABLE READ* of the InnoDB Storage Engine on the server side.
-
 ## PHP
 
-- PHP 8.2 or newer. The setup blocks older versions. PHP 7.4, 8.0 and 8.1 are no longer supported.
-- A *memory_limit* of 60 MB is recommended, 32 MB is the minimum. Composer needs more than that when it installs or updates the shop: run it with `COMPOSER_MEMORY_LIMIT=-1` if it runs out of memory.
+- PHP 8.2 or newer. The setup blocks older versions. PHP 7.4, 8.0 and 8.1 are no longer supported. The setup marks 8.2 to 8.5 as fully met and a newer version as "fits minimum requirements". The unit tests of 2.0 run on PHP 8.2, 8.3, 8.4 and 8.5; the integration and end-to-end tests run on PHP 8.2.
+- A *memory_limit* of 60 MB is recommended, 32 MB is the minimum.
 - The PHP setting *session.auto_start* in the ***php.ini*** file should be disabled (OFF)
 - File uploads should be enabled in PHP
 - Enabled *allow_url_fopen*
@@ -103,15 +101,13 @@ The requirements for Composer can be found at [https://getcomposer.org/doc/00-in
 
 For installation instructions, see the Getting Started section of the Composer pages at [https://getcomposer.org](https://getcomposer.org).
 
-- Composer 2.x. The demo image installs the shop with Composer 2.2, the development setup uses the current Composer 2.
-
-:::{attention}
-   The limit of 1.7 (Composer 2.2 only, see [below](#requirements-1-7)) does not apply to 2.0.
-:::
+- Composer 2. The demo image of 2.0 installs the shop with Composer 2.2 on PHP 8.2.
 
 ## Permissions
 
 The web server needs write access to the writable directories of the shop. They are listed in [New installation](NewInstallation.md#adjusting-file-and-directory-permissions).
+
+The file `.env` holds the database access data. The web server must be able to read it, but must not be able to write to it: the system requirements check in the admin fails while the web server can write to `.env`. The web-based setup needs write access once.
 
 (requirements-1-7)=
 
