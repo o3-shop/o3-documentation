@@ -38,6 +38,7 @@ Module metadata <Extensions/ModuleMetadata>
 Services, events and commands <Extensions/ModuleServices>
 Templates, controllers and assets <Extensions/ModuleTemplates>
 Database changes <Extensions/ModuleDatabase>
+Preparing a module for 2.0 <Extensions/PrepareModule2>
 Compatibility with 2.0 <Extensions/ModuleCompatibility>
 Themes <Extensions/Themes>
 Child theme <Extensions/Childtheme>
