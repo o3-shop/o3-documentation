@@ -1,7 +1,7 @@
 # Update from 1.7 to 2.0
 
 ```{warning}
-2.0 is in beta (`v2.0.0-beta3`). Test the update on a copy of your shop, never on production.
+2.0 is in beta (`v2.0.0-beta6`). Test the update on a copy of your shop, never on production.
 ```
 
 O3-Shop 2.0 no longer uses the `o3-shop/shop-metapackage-ce` package. The shop's own
@@ -10,8 +10,8 @@ O3-Shop 2.0 no longer uses the `o3-shop/shop-metapackage-ce` package. The shop's
 versions.
 
 A 1.7 installation requires the metapackage by name, so a plain `composer update` cannot
-move it to 2.0. Convert the `composer.json` once with the script that ships with the
-shop, then switch the components to 2.0.
+move it to 2.0. Switch the `composer.json` to 2.0 with the script that ships with the
+shop.
 
 What changes for you:
 
@@ -20,7 +20,7 @@ What changes for you:
 | PHP | 7.4 to 8.2 | 8.2 or newer |
 | Settings | `source/config.inc.php` | `.env` ([reference](../Configuration/EnvFile.md)) |
 | File layout | `source/` | `source/` stays until you [convert it](../Configuration/PublicLayout.md); new installations use `public/` |
-| Console | `vendor/bin/oe-console oe:*` | `php o3` (from 2.0.0-beta4), the old names keep working |
+| Console | `vendor/bin/oe-console oe:*` | `php o3`, the old names keep working |
 
 ## Before you start
 
@@ -31,65 +31,36 @@ What changes for you:
 - If your `composer.json` requires `phpunit/phpunit` 8.x, raise it to `^9.6.4`: the
   testing library for 2.0 needs PHPUnit 9.6.
 
-## Convert the composer.json
+## Switch the composer.json to 2.0
 
-The conversion script ships with 2.0. In the main store directory, download it from the
-2.0 release, preview the change, then run it:
+In the main store directory, download the script, preview the change, then run it:
 
 ```
-curl -fsSLo pre-update.php https://raw.githubusercontent.com/o3-shop/shop-ce/v2.0.0-beta3/bin/pre-update.php
+curl -fsSLo pre-update.php https://raw.githubusercontent.com/o3-shop/shop-ce/b-2.0/bin/pre-update.php
 php pre-update.php --dry-run
 php pre-update.php
 rm pre-update.php
 ```
 
-Use the script of the 2.0 release. The one shipped with 1.7.3 also copies the old
-Symfony and Doctrine pins, which block 2.0.
+Use the script of 2.0. The one shipped with 1.7.3 also copies the old Symfony and Doctrine
+pins, which block 2.0.
 
 The script:
 
-- removes `o3-shop/shop-metapackage-ce` from `require`,
-- adds the O3-Shop components (`o3-shop/*`) at the versions installed now,
-- adds the `replace` entry for `oxid-esales/oxideshop-metapackage-ce`,
+- removes `o3-shop/shop-metapackage-ce` from `require` and adds the `replace` entry for
+  `oxid-esales/oxideshop-metapackage-ce`,
+- pins every `o3-shop/*` package to the newest 2.0 release of
+  [o3-shop/o3-shop](https://packagist.org/packages/o3-shop/o3-shop): the newest beta or RC
+  while 2.0 is in beta, the stable release as soon as there is one,
+- loosens `minimum-stability` for a beta or RC,
+- raises `o3-shop/testing-library` and `o3-shop/shop-ide-helper` in `require-dev` (their 1.x
+  versions only accept `o3-shop/shop-facts` 1.x),
 - leaves your own packages untouched,
 - writes a backup to `composer.json.pre-update.bak`.
 
-Running it a second time changes nothing. Options: `--dry-run` shows the changes and writes nothing, `--root=<dir>` names the shop root if it is not the current directory.
-
-## Switch the components to 2.0
-
-In `composer.json`, set the `o3-shop/*` entries in `require` to the 2.0 versions, and set
-the stability. For `v2.0.0-beta3`:
-
-```json
-"require": {
-    "o3-shop/shop-ce": "v2.0.0-beta3",
-    "o3-shop/shop-facts": "v2.0.0-beta3",
-    "o3-shop/o3-theme": "^v2.0.0-beta1",
-    "o3-shop/wave-theme": "^v2.0.0-beta1",
-    "o3-shop/shop-demodata-ce": "^v2.0.0-beta1",
-    "o3-shop/tinymce-editor": "v2.0.0-beta1",
-    "o3-shop/paypal-checkout": "v2.0.0-beta1",
-    "o3-shop/gdpr-optin-module": "v2.3.5",
-    "o3-shop/usercentrics": "v1.2.2"
-},
-"minimum-stability": "beta",
-"prefer-stable": true
-```
-
-The list is the `require` block of [o3-shop/o3-shop v2.0.0-beta3](https://github.com/o3-shop/o3-shop/blob/v2.0.0-beta3/composer.json). Use the one of the release you update to.
-Keep your own non-`o3-shop` requires and the `replace` block the script added.
-
-If `require-dev` lists `o3-shop/testing-library` or `o3-shop/shop-ide-helper`, raise them
-too: their 1.x versions only accept `o3-shop/shop-facts` 1.x, and `composer update` fails
-with "requires o3-shop/shop-facts ^1.0".
-
-```json
-"require-dev": {
-    "o3-shop/testing-library": "^v2.0.2",
-    "o3-shop/shop-ide-helper": "^v2.0.0-beta1"
-}
-```
+Run it again later to move to the next beta. Options: `--dry-run` shows the changes and
+writes nothing, `--root=<dir>` names the shop root if it is not the current directory. It
+needs to reach `repo.packagist.org`.
 
 ## Update dependencies
 
@@ -138,7 +109,7 @@ so that later updates migrate the database automatically:
 
 ## Move your settings to .env
 
-From `v2.0.0-beta3` on, `source/config.inc.php` and `source/cust_config.inc.php` are no
+In 2.0, `source/config.inc.php` and `source/cust_config.inc.php` are no
 longer read. The admin warns while they exist. This is a breaking change: values you
 changed there are ignored until you move them.
 
@@ -176,10 +147,6 @@ The theme O3-Theme is updated to its Twig version (2.x) with this update. To kee
 :::
 
 ## The console
-
-:::{note}
-Available from 2.0.0-beta4 ([o3-shop/shop-ce#364](https://github.com/o3-shop/shop-ce/pull/364)).
-:::
 
 `vendor/bin/o3` (or `php o3` where the project has the file) is the new console. It works without a database: `php o3 shop:doctor` checks the setup, `php o3 shop:update` runs the update steps in one go. The old `oe-console` and `oe:*` command names keep working. See [Console](../Operation/Console.md).
 

@@ -19,16 +19,12 @@ Updating from 1.7 to 2.0? Follow [Update from 1.7 to 2.0](UpdateTo2.md): 2.0 no 
 In 2.0 the project's `composer.json` lists the O3-Shop components directly. Open `composer.json` and set `o3-shop/shop-ce` and `o3-shop/shop-facts` to the new version. Compare the other `o3-shop/*` entries with the `composer.json` of the same release of [o3-shop/o3-shop](https://github.com/o3-shop/o3-shop/releases). Example:
 
 ```
-composer require --no-update o3-shop/shop-ce:v2.0.0-beta4 o3-shop/shop-facts:v2.0.0-beta4
+composer require --no-update o3-shop/shop-ce:v2.0.0-beta6 o3-shop/shop-facts:v2.0.0-beta3
 ```
 
 (update-with-console)=
 
 ### Update with one command
-
-:::{note}
-Available from 2.0.0-beta4 ([o3-shop/shop-ce#364](https://github.com/o3-shop/shop-ce/pull/364) and [#369](https://github.com/o3-shop/shop-ce/pull/369)). Not in `v2.0.0-beta3`: use the manual steps below.
-:::
 
 ```
 php o3 shop:update
@@ -69,7 +65,7 @@ vendor/bin/oe-console oe:cache:clear
 - Only specify the **--no-dev parameter** if you don't need the development related files.
 - Pass **only** `migrations:migrate` to `oe-eshop-db_migrate`: the second argument is the edition filter, not an option.
 - Composer runs the migrations after an update by itself, when the `post-update-cmd` of your `composer.json` contains `OxidEsales\\EshopCommunity\\Core\\MigrationsRunner::run` (the project template does). Running the command again is harmless.
-- `oe:cache:clear` is also available as `cache:clear` from 2.0.0-beta4.
+- `oe:cache:clear` is also available as `cache:clear`.
 
 Then check the storefront, the admin and that your modules are still active.
 

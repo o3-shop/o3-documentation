@@ -3,7 +3,7 @@
 This page describes the installation of **O3-Shop 2.0**. The steps for 1.7 are at the [end of the page](#install-1-7).
 
 ```{note}
-2.0 is in beta (`v2.0.0-beta3`). Install it on a test system first.
+2.0 is in beta (`v2.0.0-beta6`). Install it on a test system first.
 ```
 
 You can install the shop in two ways. Both start the same:
@@ -36,7 +36,7 @@ Open a terminal window and navigate to the directory that should contain the pro
 Install the shop executing the Composer command:
 
 ```
-composer create-project --no-dev o3-shop/o3-shop my-shop v2.0.0-beta3
+composer create-project --no-dev o3-shop/o3-shop my-shop v2.0.0-beta6
 ```
 
 ```{note}
@@ -194,10 +194,6 @@ The web server needs to read `.env`, but must not be able to change it.
 (cli-install)=
 
 ## Install on the command line
-
-:::{note}
-Available from 2.0.0-beta4 ([o3-shop/shop-ce#369](https://github.com/o3-shop/shop-ce/pull/369)). Not in `v2.0.0-beta3`: use the web setup there.
-:::
 
 `php o3 shop:install` does what the web wizard does, without a browser: it creates the database if it is missing, imports the schema and data, runs the migrations, saves language and country, writes the admin user, regenerates the database views, activates the theme and clears the cache. It is made for deployments and CI.
 

@@ -3,7 +3,7 @@
 This section covers installing O3-Shop, updating it and moving from other versions. Settings after the installation are described in [Configuration](../Configuration/index.md).
 
 ```{note}
-**O3-Shop 2.0 is in beta** (`v2.0.0-beta3`). The pages describe 2.0. Where 1.7 differs, the page says so and keeps the 1.7 steps in a separate, labelled section.
+**O3-Shop 2.0 is in beta** (`v2.0.0-beta6`). The pages describe 2.0. Where 1.7 differs, the page says so and keeps the 1.7 steps in a separate, labelled section.
 ```
 
 ## Ensure

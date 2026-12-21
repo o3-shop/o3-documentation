@@ -24,12 +24,12 @@ Replace `v1.7.4` with the release you want to try. Release candidates have their
 The 2.0 beta releases have demo images too. They are started the same way, with the tag of the beta:
 
 ```bash
-docker run --rm -p 8080:80 ghcr.io/o3-shop/o3-shop-demo:v2.0.0-beta2
+docker run --rm -p 8080:80 ghcr.io/o3-shop/o3-shop-demo:v2.0.0-beta6
 ```
 
 - All settings and the HTTPS options on this page work for them as well.
-- From `v2.0.0-beta3` on, the image serves the shop's `public/` directory (see [Public layout](../Configuration/PublicLayout.md)). The path for the pictures volume under [Keep your changes](#keep-your-changes) is then `/var/www/html/public/out/pictures`, not `/var/www/html/source/out/pictures`.
-- The registry lists the available tags. When this page was written, `v2.0.0-beta2` was the newest 2.0 tag there. If `v2.0.0-beta3` is missing, use `v2.0.0-beta2` or [install the beta yourself](NewInstallation.md).
+- The image serves the shop's `public/` directory (see [Public layout](../Configuration/PublicLayout.md)). The path for the pictures volume under [Keep your changes](#keep-your-changes) is then `/var/www/html/public/out/pictures`, not `/var/www/html/source/out/pictures`.
+- The registry lists the available tags. Images exist for `v2.0.0-beta5` and `v2.0.0-beta6`; for an earlier beta [install it yourself](NewInstallation.md).
 
 ## Settings
 
@@ -102,7 +102,7 @@ The proxy must forward the original `Host` header (nginx: `proxy_set_header Host
 
 ## Keep your changes
 
-The paths below are those of 1.7 and `v2.0.0-beta2`. For `v2.0.0-beta3` and newer, use `public/out/pictures` instead of `source/out/pictures`.
+The paths below are those of 1.7. For 2.0, use `public/out/pictures` instead of `source/out/pictures`.
 
 With `--rm`, as in the examples on this page, Docker removes the container when it stops, and your changes go with it. To keep them across containers, use named volumes for the database and the uploaded pictures:
 
