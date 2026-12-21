@@ -24,16 +24,16 @@ Replace `v1.7.4` with the release you want to try. Release candidates have their
 The 2.0 beta releases have demo images too. They are started the same way, with the tag of the beta:
 
 ```bash
-docker run --rm -p 8080:80 ghcr.io/o3-shop/o3-shop-demo:v2.0.0-beta2
+docker run --rm -p 8080:80 ghcr.io/o3-shop/o3-shop-demo:v2.0.0-beta6
 ```
 
 - All settings and the HTTPS options on this page work for them as well.
-- From `v2.0.0-beta3` on, the image serves the shop's `public/` directory (see [Public layout](../Configuration/PublicLayout.md)). The path for the pictures volume under [Keep your changes](#keep-your-changes) is then `/var/www/html/public/out/pictures`, not `/var/www/html/source/out/pictures`.
-- Not every beta has a demo image. Check the tag list in the <a target="_blank" href="https://github.com/orgs/o3-shop/packages/container/package/o3-shop-demo">package registry</a> for the 2.0 tags (`v2.0.0-beta…`) and use one of them, or [install the beta yourself](NewInstallation.md).
+- From `v2.0.0-beta5` on, the image serves the shop's `public/` directory (see [Public layout](../Configuration/PublicLayout.md)). The path for the pictures volume under [Keep your changes](#keep-your-changes) is then `/var/www/html/public/out/pictures`, not `/var/www/html/source/out/pictures`.
+- Not every beta has a demo image (there are none for `v2.0.0-beta1`, `v2.0.0-beta3` and `v2.0.0-beta4`). Check the tag list in the <a target="_blank" href="https://github.com/orgs/o3-shop/packages/container/package/o3-shop-demo">package registry</a> for the 2.0 tags (`v2.0.0-beta…`) and use one of them, or [install the beta yourself](NewInstallation.md).
 
 ## Platforms
 
-The images are multi-architecture: `linux/amd64` and `linux/arm64`. Docker picks the matching one, so Apple Silicon Macs and ARM servers run the image natively, without emulation.
+Current images are multi-architecture: `linux/amd64` and `linux/arm64`. Docker picks the matching one, so Apple Silicon Macs and ARM servers run the image natively, without emulation.
 
 ## Settings
 
@@ -106,7 +106,7 @@ The proxy must forward the original `Host` header (nginx: `proxy_set_header Host
 
 ## Keep your changes
 
-The paths below are those of 1.7 and `v2.0.0-beta2`. For `v2.0.0-beta3` and newer, use `public/out/pictures` instead of `source/out/pictures`.
+The paths below are those of 1.7 and `v2.0.0-beta2`. For `v2.0.0-beta5` and newer, use `public/out/pictures` instead of `source/out/pictures`.
 
 With `--rm`, as in the examples on this page, Docker removes the container when it stops, and your changes go with it. To keep them across containers, use named volumes for the database and the uploaded pictures:
 
