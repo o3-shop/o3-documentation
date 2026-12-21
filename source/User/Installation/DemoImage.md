@@ -1,6 +1,6 @@
 # Demo Docker Image
 
-Every published release (release candidates included) gets a ready-to-run demo image: the shop, installed with demo data, plus its database in one container. It's the quickest way to try O3-Shop: one command, no web server, PHP or database setup.
+Most published releases (release candidates included) get a ready-to-run demo image: the shop, installed with demo data, plus its database in one container. It's the quickest way to try O3-Shop: one command, no web server, PHP or database setup.
 
 ```{warning}
 **For demos only, not for production.** The database runs inside the container and starts from the original demo state every time a new container is created.
