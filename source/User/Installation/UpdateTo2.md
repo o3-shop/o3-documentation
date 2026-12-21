@@ -20,7 +20,7 @@ What changes for you:
 | PHP | 7.4 to 8.2 | 8.2 or newer |
 | Settings | `source/config.inc.php` | `.env` ([reference](../Configuration/EnvFile.md)) |
 | File layout | `source/` | `source/` stays until you [convert it](../Configuration/PublicLayout.md); new installations use `public/` |
-| Console | `vendor/bin/oe-console oe:*` | `php o3`, the old names keep working |
+| Console | `vendor/bin/oe-console oe:*` | `php o3` (from 2.0.0-beta4), the old names keep working |
 
 ## Before you start
 
@@ -33,9 +33,9 @@ What changes for you:
 
 ## Switch the composer.json to 2.0
 
-The script reads the installed 1.7 packages from `vendor/`, so the 1.7 shop must be installed with Composer and `vendor/` present; otherwise it stops with an error.
-
-In the main store directory, download the script, preview the change, then run it:
+The script ships with 2.0. It reads the installed metapackage from `vendor/`, so run it on
+the installed 1.7 shop (after `composer install`). In the main store directory, download it,
+preview the change, then run it:
 
 ```
 curl -fsSLo pre-update.php https://raw.githubusercontent.com/o3-shop/shop-ce/b-2.0/bin/pre-update.php
@@ -51,18 +51,25 @@ The script:
 
 - removes `o3-shop/shop-metapackage-ce` from `require` and adds the `replace` entry for
   `oxid-esales/oxideshop-metapackage-ce`,
-- pins every `o3-shop/*` package to the newest 2.0 release of
+- takes the `o3-shop/*` requirements of the newest 2.0 release of
   [o3-shop/o3-shop](https://packagist.org/packages/o3-shop/o3-shop): the newest beta or RC
-  while 2.0 is in beta, the stable release as soon as there is one,
-- loosens `minimum-stability` for a beta or RC,
-- raises `o3-shop/testing-library` and `o3-shop/shop-ide-helper` in `require-dev` (their 1.x
-  versions only accept `o3-shop/shop-facts` 1.x),
+  while 2.0 is in beta, the stable release as soon as there is one. It sets the versions of
+  the ones you have and **adds the ones you are missing** (marked `(new)` in the output);
+  check the `--dry-run` output and remove a component you don't want, e.g. the demo data,
+- loosens `minimum-stability` (and sets `prefer-stable`) when the release is a beta or RC
+  and your setting is stricter,
+- raises `o3-shop/testing-library` and `o3-shop/shop-ide-helper` in `require-dev` if they
+  are listed (their 1.x versions only accept `o3-shop/shop-facts` 1.x),
 - leaves your own packages untouched,
-- writes a backup to `composer.json.pre-update.bak`.
+- writes a backup to `composer.json.pre-update.bak` (a later run keeps it and writes a
+  dated one).
 
-Run it again later to move to the next beta. Options: `--dry-run` shows the changes and
-writes nothing, `--root=<dir>` names the shop root if it is not the current directory. It
-needs to reach `repo.packagist.org`.
+Run it again later to move to the next beta; when the pins already match the newest
+release it changes nothing. Options: `--dry-run` shows the changes and writes nothing,
+`--root=<dir>` names the shop root if it is not the current directory.
+
+The script needs to reach `repo.packagist.org`, also for `--dry-run`. It does not touch a `phpunit/phpunit` pin of your
+own: raise it as described under [Before you start](#before-you-start).
 
 ## Update dependencies
 
@@ -111,7 +118,7 @@ so that later updates migrate the database automatically:
 
 ## Move your settings to .env
 
-In 2.0, `source/config.inc.php` and `source/cust_config.inc.php` are no
+From `v2.0.0-beta3` on, `source/config.inc.php` and `source/cust_config.inc.php` are no
 longer read. The admin warns while they exist. This is a breaking change: values you
 changed there are ignored until you move them.
 
@@ -149,6 +156,10 @@ The theme O3-Theme is updated to its Twig version (2.x) with this update. To kee
 :::
 
 ## The console
+
+:::{note}
+Available from 2.0.0-beta4 ([o3-shop/shop-ce#364](https://github.com/o3-shop/shop-ce/pull/364)).
+:::
 
 `vendor/bin/o3` (or `php o3` where the project has the file) is the new console. It works without a database: `php o3 shop:doctor` checks the setup, `php o3 shop:update` runs the update steps in one go. The old `oe-console` and `oe:*` command names keep working. See [Console](../Operation/Console.md).
 
