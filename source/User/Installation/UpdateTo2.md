@@ -33,6 +33,8 @@ What changes for you:
 
 ## Switch the composer.json to 2.0
 
+The script reads the installed 1.7 packages from `vendor/`, so the 1.7 shop must be installed with Composer and `vendor/` present; otherwise it stops with an error.
+
 In the main store directory, download the script, preview the change, then run it:
 
 ```
